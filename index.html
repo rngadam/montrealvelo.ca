@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montréal Vélo — Coalition pour le vélo urbain à Montréal</title>
+  <meta name="description" content="Mise sur pied d'un OBNL montréalais indépendant pour représenter et défendre les intérêts des cyclistes quatre saisons.">
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #182026;
+      --muted: #52606d;
+      --accent: #0055a5;
+      --accent-dark: #003d7a;
+      --border: #d9e2ec;
+      --highlight: #eef4fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 3px solid var(--accent);
+      padding: 1.25rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: block;
+    }
+
+    .brand-domain {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      background: var(--highlight);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle:hover,
+    .lang-toggle:focus {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    main {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      padding: 1.75rem;
+      border-radius: 4px;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--accent-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0.75rem 0 1rem 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.65rem;
+    }
+
+    .callout {
+      background: var(--highlight);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border-radius: 4px;
+      margin-top: 1.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-dark);
+    }
+
+    .charter-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .charter-box h3 {
+      font-size: 1.05rem;
+      margin: 0.9rem 0 0.35rem;
+      color: var(--text);
+    }
+
+    .charter-box h3:first-child {
+      margin-top: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--accent-dark);
+    }
+
+    [data-lang="en"] {
+      display: none;
+    }
+
+    html[lang="en"] [data-lang="fr"] {
+      display: none;
+    }
+
+    html[lang="en"] [data-lang="en"] {
+      display: block;
+    }
+
+    html[lang="en"] span[data-lang="en"],
+    html[lang="en"] button[data-lang="en"] {
+      display: inline;
+    }
+
+    html[lang="fr"] span[data-lang="fr"],
+    html[lang="fr"] button[data-lang="fr"] {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Rosace inspirée de la signalétique montréalaise (SVG autonome) -->
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="#0055a5"/>
+          <path d="M18 6 C21 6 22 10 18 14 C14 10 15 6 18 6 Z" fill="#ffffff"/>
+          <path d="M18 30 C21 30 22 26 18 22 C14 26 15 30 18 30 Z" fill="#ffffff"/>
+          <path d="M6 18 C6 15 10 14 14 18 C10 22 6 21 6 18 Z" fill="#ffffff"/>
+          <path d="M30 18 C30 15 26 14 22 18 C26 22 30 21 30 18 Z" fill="#ffffff"/>
+          <circle cx="18" cy="18" r="2.5" fill="#ffffff"/>
+        </svg>
+        <div>
+          <span class="brand-title">Montréal Vélo</span>
+          <span class="brand-domain">montrealvelo.ca</span>
+        </div>
+      </div>
+
+      <button type="button" class="lang-toggle" id="langSwitch" aria-label="Changer de langue / Switch language">
+        <span data-lang="fr">English</span>
+        <span data-lang="en">Français</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="hero">
+      <h1 data-lang="fr">Coalition pour le vélo urbain à Montréal</h1>
+      <h1 data-lang="en">Montreal Urban Cycling Coalition</h1>
+      <p class="subtitle" data-lang="fr">La voix politique indépendante des cyclistes quatre saisons</p>
+      <p class="subtitle" data-lang="en">The independent political voice of four-season cyclists</p>
+    </div>
+
+    <section>
+      <h2 data-lang="fr">Pourquoi un lobby montréalais indépendant maintenant ?</h2>
+      <h2 data-lang="en">Why an independent Montreal lobby now?</h2>
+
+      <div data-lang="fr">
+        <p>Vélo Québec accomplit un travail essentiel d’éducation, de sensibilisation et de certification à l’échelle provinciale, mais son rôle institutionnel exige une neutralité qui limite sa capacité à mener des batailles politiques frontales à l’hôtel de ville. Sur le terrain à Montréal, les reculs s’accumulent :</p>
+        <ul>
+          <li><strong>Fermetures et reports hivernaux :</strong> Des axes névralgiques comme la rue de Terrebonne (Côte-des-Neiges–Notre-Dame-de-Grâce) ou les liens Port-Royal, Meilleur, Chabanel et Parc (Ahuntsic-Cartierville) voient leur maintien hivernal annulé ou reporté sans transparence sur les analyses techniques.</li>
+          <li><strong>Infrastructures compromises :</strong> Sur la piste Berri (face à l’hôtel Champ-de-Mars), des entraves et échafaudages rétrécissent le passage au point de compromettre le déneigement par chenillette et de forcer les cyclistes dans la circulation automobile.</li>
+          <li><strong>Désinvestissement annoncé :</strong> Sous prétexte de contraintes budgétaires, l’administration municipale annonce « moins de projets » et « moins de pistes cyclables », opposant artificiellement le coût du logement à la sécurité des déplacements actifs.</li>
+        </ul>
+        <p>Des milliers de Montréalaises et de Montréalais utilisent le vélo toute l’année comme mode de transport principal. Ils méritent un organisme dédié exclusivement à la défense de leurs droits, libre de toute attache gouvernementale ou municipale.</p>
+      </div>
+
+      <div data-lang="en">
+        <p>Vélo Québec performs essential educational, awareness, and certification work across the province, but its institutional role requires a neutrality that limits its ability to wage direct political battles at City Hall. On the ground in Montreal, setbacks are piling up:</p>
+        <ul>
+          <li><strong>Winter closures and delays:</strong> Key corridors such as Rue de Terrebonne (Côte-des-Neiges–Notre-Dame-de-Grâce) and the Port-Royal, Meilleur, Chabanel, and Parc links (Ahuntsic-Cartierville) have had winter maintenance cancelled or postponed without transparent technical analyses.</li>
+          <li><strong>Compromised infrastructure:</strong> On the Berri bike path (across from Hôtel Champ-de-Mars), obstructions and scaffolding narrow the lane to the point of preventing snow-clearing tractors from passing and forcing cyclists into motor vehicle traffic.</li>
+          <li><strong>Announced disinvestment:</strong> Under the pretext of budget constraints, the municipal administration is promising “fewer projects” and “fewer bike paths,” artificially pitting housing costs against active transportation safety.</li>
+        </ul>
+        <p>Thousands of Montrealers rely on cycling year-round as their primary mode of transportation. They deserve an organization dedicated exclusively to defending their rights, free from any government or municipal ties.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="fr">Notre mission</h2>
+      <h2 data-lang="en">Our mission</h2>
+
+      <div data-lang="fr">
+        <p>Constituer un contre-pouvoir citoyen structuré (OBNL constitué en vertu de la Partie III de la <em>Loi sur les compagnies</em> du Québec) pour :</p>
+        <ol>
+          <li><strong>Exiger la reddition de comptes :</strong> Obtenir la publication systématique des études techniques justifiant toute fermeture, conversion ou non-déneigement d’une piste cyclable.</li>
+          <li><strong>Protéger l’intégrité du réseau quatre saisons :</strong> Intervenir directement auprès des conseils d’arrondissement et du comité exécutif contre le démantèlement hivernal et la gestion déficiente des chantiers.</li>
+          <li><strong>Défendre les investissements en mobilité active :</strong> Démontrer l’impact économique et fiscal positif du vélo face au coût réel des infrastructures automobiles et du stationnement.</li>
+          <li><strong>Préserver l’indépendance de Vélo Québec :</strong> Assumer le rôle de chien de garde politique et de groupe de pression municipal afin de laisser à Vélo Québec son rôle de référence technique et provinciale.</li>
+        </ol>
+      </div>
+
+      <div data-lang="en">
+        <p>Build a structured citizen counter-power (a non-profit organization incorporated under Part III of the Quebec <em>Companies Act</em>) to:</p>
+        <ol>
+          <li><strong>Demand accountability:</strong> Obtain the systematic release of technical studies used to justify closing, converting, or halting snow removal on any bike path.</li>
+          <li><strong>Protect the four-season network:</strong> Intervene directly at borough councils and the executive committee against winter dismantling and poor construction-site management.</li>
+          <li><strong>Defend active mobility investments:</strong> Demonstrate the positive economic and fiscal return of cycling compared to the true cost of motor vehicle infrastructure and parking.</li>
+          <li><strong>Preserve Vélo Québec’s independence:</strong> Take on the role of municipal political watchdog and advocacy lobby so Vélo Québec can maintain its provincial technical and certification mandate.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="fr">Ébauche de charte constitutive (Partie III)</h2>
+      <h2 data-lang="en">Draft incorporating charter (Part III)</h2>
+
+      <div class="charter-box" data-lang="fr">
+        <h3>1. Dénomination sociale</h3>
+        <p>Coalition pour le vélo urbain à Montréal (désignation courante : Montréal Vélo).</p>
+
+        <h3>2. Siège social</h3>
+        <p>Territoire de la Ville de Montréal, province de Québec.</p>
+
+        <h3>3. Objets de la personne morale</h3>
+        <ul>
+          <li>Représenter, promouvoir et défendre les intérêts, la sécurité et le droit à la mobilité des cyclistes urbains et quatre saisons sur l’ensemble de l’île de Montréal.</li>
+          <li>Exercer une veille citoyenne et une représentation politique indépendante auprès des instances municipales, des arrondissements et des organismes publics.</li>
+          <li>Exiger la transparence administrative, la publication des données techniques et le maintien intégral du réseau cyclable en toute saison.</li>
+        </ul>
+
+        <h3>4. Gouvernance initiale</h3>
+        <p>L’organisme est administré à sa fondation par un conseil d’administration temporaire composé de trois (3) administrateurs requérants chargés d’adopter les règlements généraux, de fixer les modalités d’adhésion des membres et de convoquer la première assemblée générale de fondation.</p>
+      </div>
+
+      <div class="charter-box" data-lang="en">
+        <h3>1. Corporate name</h3>
+        <p>Coalition pour le vélo urbain à Montréal (operating name: Montréal Vélo).</p>
+
+        <h3>2. Head office</h3>
+        <p>Territory of the City of Montreal, Province of Quebec.</p>
+
+        <h3>3. Objects of the corporation</h3>
+        <ul>
+          <li>Represent, promote, and defend the interests, safety, and mobility rights of urban and four-season cyclists across the Island of Montreal.</li>
+          <li>Conduct citizen oversight and independent political advocacy before municipal bodies, boroughs, and public agencies.</li>
+          <li>Demand administrative transparency, public release of technical data, and uninterrupted year-round maintenance of the cycling network.</li>
+        </ul>
+
+        <h3>4. Initial governance</h3>
+        <p>Upon incorporation, the organization is governed by a provisional board of three (3) founding directors mandated to adopt the general bylaws, establish membership terms, and convene the inaugural general assembly.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="fr">Phase 1 : Appel aux fondateurs (CA temporaire et charte)</h2>
+      <h2 data-lang="en">Phase 1: Call for founders (Provisional board &amp; charter)</h2>
+
+      <p data-lang="fr">Avant d’ouvrir les adhésions au grand public, nous réunissons les trois personnes requérantes qui signeront la demande de lettres patentes auprès du Registraire des entreprises du Québec (REQ) ainsi que les contributeurs à la rédaction des règlements généraux.</p>
+      <p data-lang="en">Before opening public membership, we are assembling the three incorporators who will sign the application for letters patent with the Registraire des entreprises du Québec (REQ), along with contributors to draft the general bylaws.</p>
+
+      <form id="founderForm" action="mailto:contact@montrealvelo.ca" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">
+              <span data-lang="fr">Nom complet</span>
+              <span data-lang="en">Full name</span>
+            </label>
+            <input type="text" id="name" name="Nom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">
+              <span data-lang="fr">Courriel</span>
+              <span data-lang="en">Email</span>
+            </label>
+            <input type="email" id="email" name="Courriel" required>
+          </div>
+
+          <div class="form-group">
+            <label for="borough">
+              <span data-lang="fr">Arrondissement ou ville liée</span>
+              <span data-lang="en">Borough or linked municipality</span>
+            </label>
+            <input type="text" id="borough" name="Arrondissement" placeholder="Ex. Villeray, Rosemont, CDN-NDG, Ahuntsic..." required>
+          </div>
+
+          <div class="form-group">
+            <label for="role">
+              <span data-lang="fr">Contribution souhaitée</span>
+              <span data-lang="en">Desired contribution</span>
+            </label>
+            <select id="role" name="Contribution">
+              <option value="CA temporaire (3 requérants)">CA temporaire / Provisional board (3 incorporators)</option>
+              <option value="Rédaction charte et règlements">Charte et règlements / Charter &amp; bylaws</option>
+              <option value="Veille arrondissement">Veille par arrondissement / Borough watch</option>
+              <option value="Assemblée de fondation">Être informé de l'assemblée / Founding assembly notice</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="notes">
+              <span data-lang="fr">Disponibilités ou compétences pertinentes (juridique, gouvernance OBNL, urbanisme, mobilisation)</span>
+              <span data-lang="en">Availability or relevant skills (legal, non-profit governance, urban planning, organizing)</span>
+            </label>
+            <textarea id="notes" name="Notes" rows="3"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <span data-lang="fr">Transmettre ma candidature fondatrice</span>
+          <span data-lang="en">Submit founder expression of interest</span>
+        </button>
+      </form>
+
+      <div class="callout">
+        <p data-lang="fr"><strong>Transparence :</strong> Aucun frais n’est perçu à cette étape. Les cotisations et catégories de membres seront fixées démocratiquement lors de l’adoption des règlements initiaux par le CA temporaire et ratifiées à l’assemblée de fondation.</p>
+        <p data-lang="en"><strong>Transparency:</strong> No fees are collected at this stage. Membership dues and categories will be set democratically when the provisional board adopts the initial bylaws and ratified at the founding general assembly.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p data-lang="fr">
+        <strong>Montréal Vélo (montrealvelo.ca)</strong> — Initiative citoyenne indépendante.<br>
+        Contenu placé sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0)</a>. Aucune dépendance externe, aucun témoin de suivi.
+      </p>
+      <p data-lang="en">
+        <strong>Montréal Vélo (montrealvelo.ca)</strong> — Independent citizen initiative.<br>
+        Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a>. Zero external dependencies, zero tracking cookies.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var btn = document.getElementById('langSwitch');
+      btn.addEventListener('click', function () {
+        var next = html.getAttribute('lang') === 'fr' ? 'en' : 'fr';
+        html.setAttribute('lang', next);
+      });
+    })();
+  </script>
+
+</body>
+</html>
